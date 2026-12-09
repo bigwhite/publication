@@ -1,10 +1,11 @@
----
-title: Deployment and Rollback
-tags: [operations, deployment]
----
+# 服务部署流程
 
-# Deployment and Rollback
+订单服务通过容器镜像进行部署。
 
-服务发布后需要观察关键指标。
+## 发布步骤
 
-如果出现异常，可以按照回滚流程恢复到上一版本。
+构建镜像、推送镜像仓库，然后更新部署环境中的镜像版本。
+
+## 回滚策略
+
+如果新版本出现严重问题，应恢复到上一个稳定版本。

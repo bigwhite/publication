@@ -1,12 +1,11 @@
----
-title: Service Architecture
-tags:
-  - go
-  - architecture
----
+# 订单服务架构
 
-# Service Architecture
+订单服务负责处理用户订单的创建、查询和状态变更。
 
-服务之间通过 API 进行通信。
+## 服务调用
 
-Go Context 可以在 API 边界之间传递截止时间、取消信号和请求级值。
+订单服务通过 HTTP API 接收请求，并调用库存服务完成库存预留。
+
+## 超时控制
+
+调用下游服务时，需要设置合理的超时时间，避免请求长期占用资源。
